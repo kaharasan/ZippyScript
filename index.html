@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZippyScript</title>
+<meta name="theme-color" content="#16130f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="src/styles.css">
+</head><body>
+<div class="wrap">
+  <h1>ZippyScript</h1>
+  <p class="sub">Type a reference to get KJV text formatted for where it's going.</p>
+  <form id="f" autocomplete="off">
+    <input id="ref" type="text" inputmode="text" enterkeyhint="go" spellcheck="false" placeholder="jn 3:16-18" aria-label="Scripture reference" disabled>
+  </form>
+  <div class="modes" id="modes" role="group" aria-label="Output format"></div>
+  <div class="err" id="err" role="alert"></div>
+  <div id="out"><div class="proof"><span class="empty" id="loading">Loading the KJV text…</span></div></div>
+  <div class="actions">
+    <button class="primary" id="go" disabled>Copy</button>
+    <button id="alt" hidden></button>
+    <span class="status" id="status" aria-live="polite"></span>
+  </div>
+  <h2>Recent</h2>
+  <div class="hist" id="hist"><span class="status">Nothing yet.</span></div>
+  <div class="opts"><span>Reference goes</span><div class="seg" id="pos" role="group" aria-label="Reference position"><button type="button" data-p="top">At the top</button><button type="button" data-p="end">At the end</button></div></div>
+  <label class="opts"><input type="checkbox" id="tag"> Add “KJV” after the reference</label>
+  <p class="note">KJV text is public domain. Settings and recent references stay on this device. Works offline once loaded.</p>
+</div>
+<script src="vendor/pptxgen.bundle.js" defer></script>
+<script type="module" src="src/app.js"></script>
+</body></html>

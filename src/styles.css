@@ -1,0 +1,44 @@
+/* VOICE: a quiet working tool; fast, exact, no decoration.
+   IDEA: a printer's proof sheet: type a reference, pull a clean proof.
+   PICTURE: the proof itself: a white page with the set passage, large.
+   COLOUR and TYPE: black-leather ink, page white, ribbon-marker red accent; Garamond for scripture, Source Sans for controls.
+   LAYOUT: reference bar on top, output tabs, the proof, then Copy; history beneath. One column, phone first. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f2ef,#121212);--page:light-dark(#ffffff,#1c1c1c);--ink:light-dark(#16130f,#ecebe7);--mute:light-dark(#6b665e,#a29d94);--line:light-dark(#dcd8d0,#33312d);--red:light-dark(#a3221b,#e2675d);--redbg:light-dark(#fbeceb,#3a1d1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,14px) 48px}
+h1{font:600 30px/1.05 "EB Garamond",Georgia,serif;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 18px;font-size:15px}
+form{display:flex;gap:8px}
+#ref{flex:1;font:600 20px/1.2 "Source Sans 3",sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--page);color:var(--ink);min-height:52px}
+#ref:focus{outline:none;border-color:var(--red)}
+button{font:600 16px "Source Sans 3",sans-serif;border-radius:10px;border:2px solid var(--line);background:var(--page);color:var(--ink);padding:10px 16px;min-height:44px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.primary{background:var(--red);border-color:var(--red);color:#fff}
+.primary:disabled{opacity:.45;cursor:default}
+.modes{display:flex;gap:6px;overflow-x:auto;margin:16px 0 10px;padding-bottom:4px;scrollbar-width:thin}
+.modes button{flex:none;border-radius:999px;font-size:15px;padding:8px 14px}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--page);border-color:var(--ink)}
+.err{color:var(--red);background:var(--redbg);border-radius:8px;padding:10px 12px;margin:10px 0;display:none}
+.proof{background:var(--page);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,4vw,36px);min-height:220px;font:19px/1.6 "EB Garamond",Georgia,serif;box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(0,0,0,.35)}
+.proof.plain{white-space:pre-wrap}
+.proof p{margin:0 0 .8em}
+.proof blockquote{margin:0 0 1em}
+.empty{color:var(--mute);font-style:italic}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.status{color:var(--mute);font-size:15px}
+.slides{display:grid;gap:14px}
+.slide{container-type:inline-size;aspect-ratio:16/9;background:#fff;color:#111;border:1px solid var(--line);border-radius:6px;position:relative;font-family:Arial,Helvetica,sans-serif;box-shadow:0 8px 24px -16px rgba(0,0,0,.4)}
+.slide .body{position:absolute;left:5.625cqw;right:5.625cqw;top:4.125cqw;}.slide.top .body{top:9cqw}.slide .body{height:41.25cqw;display:flex;align-items:center;line-height:1.2;padding:0 .75cqw}
+.slide.top .rf{top:3.2cqw;left:6.4cqw;right:auto}.slide .rf{position:absolute;right:6.4cqw;top:47.63cqw;height:4.5cqw;display:flex;align-items:center;color:#555}
+.slide .n{position:absolute;left:1.2cqw;top:.8cqw;font:12px "Source Sans 3",sans-serif;color:#999}
+.meta{color:var(--mute);font-size:14px;margin:0 0 8px}
+h2{font:600 15px "Source Sans 3",sans-serif;color:var(--mute);margin:26px 0 8px}
+.hist{display:flex;flex-wrap:wrap;gap:6px}
+.hist button{font-weight:400;font-size:15px;padding:6px 12px;min-height:36px;border-radius:999px}
+.opts{display:flex;align-items:center;gap:8px;margin-top:22px;color:var(--mute);font-size:15px}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}.seg button{border:0;border-radius:0;font-size:15px;min-height:40px;padding:6px 14px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+.opts input{width:20px;height:20px;accent-color:var(--red)}
+.note{margin-top:26px;color:var(--mute);font-size:13px}
+@media(max-width:600px){h1{font-size:26px}#ref{font-size:18px}.proof{font-size:18px}}
