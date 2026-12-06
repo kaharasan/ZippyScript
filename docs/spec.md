@@ -69,5 +69,5 @@ Every mode shows a live preview. Rich-text modes put both HTML and plain text on
 1. Marker format for a chapter break inside the text (assumed (4:1)).  
 2. Ellipsis for verse gaps (assumed …).  
 3. PowerPoint: starting font size (assumed 32pt) and reference on every slide (assumed yes).  
-4. Hosting: GitHub Pages or Cloudflare Pages.  
+4. Hosting: answered Dec 6. GitHub Pages, from the public repo kaharasan/ZippyScript, live at kaharasan.github.io/ZippyScript.  
 5. PowerPoint font floor: text fits one slide at 18pt before splitting, so 1 Corinthians 13 lands on one dense slide. The code already supports a preferred floor (split before going under 24pt), switched off.

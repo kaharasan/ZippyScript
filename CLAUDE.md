@@ -2,7 +2,7 @@
 
 A ZIPscript replacement. Type a scripture reference (`jn 3:16-18`) and get KJV text formatted for where it's going, then copy it or download it. It's an installable web app (PWA) for Andy's PC and phone, and works offline.
 
-Project files live in the Google Drive folder "ZS ZippyScript": ZS v1 Spec (the spec), ZS Project Record (milestones, open questions, log), and the prototype page. This repo is the real build. `docs/spec.md` is a copy of ZS v1 Spec; if code and spec disagree, the spec wins (ask Andy before changing either).
+Project files live in the Google Drive folder "ZS ZippyScript": ZS v1 Spec (the spec), ZS Project Record (milestones, open questions, log), ZS Roadmap (v2 ideas, timing, and Andy's notes from use), and the prototype page. This repo is the real build. `docs/spec.md` is a copy of ZS v1 Spec; if code and spec disagree, the spec wins (ask Andy before changing either).
 
 ## Layout
 
@@ -30,9 +30,10 @@ Project files live in the Google Drive folder "ZS ZippyScript": ZS v1 Spec (the 
 
 1. PowerPoint font floor. Right now 1 Corinthians 13 fits on one dense slide at 18pt. `splitSlides(p, measure, {minPt: 24})` already supports a preferred floor; it just isn't turned on.
 2. Confirm the `(4:1)` chapter marker, the ` … ` gap joiner, and the 32pt starting size.
-3. Hosting: GitHub Pages or Cloudflare Pages.
 
 ## Deploy (static, no build step)
+
+Live at https://kaharasan.github.io/ZippyScript/ (GitHub Pages from `main`, root folder; repo is public). Merging to `main` publishes.
 
 1. Push to GitHub and enable Pages (deploy from the `main` branch, root folder).
 2. For `verses.andrewkahara.com`: add a `CNAME` file containing that hostname, then add a DNS CNAME record `verses` → `<github-user>.github.io` at the domain's DNS host. Turn on "Enforce HTTPS" in Pages settings.
